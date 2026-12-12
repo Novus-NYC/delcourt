@@ -20,9 +20,7 @@ export default function Chef() {
         </div>
         <div data-entrance>
           <p className="kicker">The chef</p>
-          <h1>
-            Mélanie <em>Delcourt</em>
-          </h1>
+          <h1>Mélanie Delcourt</h1>
           <p className="prose-copy">
             Mélanie grew up cooking in Cameroon. In Paris, where she originally
             went to study law, she discovered more of West Africa’s cooking
@@ -39,9 +37,7 @@ export default function Chef() {
         <div className="shell spread section-pad">
           <div data-reveal>
             <p className="kicker">Brooklyn, 2019</p>
-            <h2>
-              The Park Slope <em>years</em>
-            </h2>
+            <h2>The Park Slope years</h2>
             <p className="prose-copy">
               In January 2019, Mélanie and her husband Xavier opened Le
               Succulent on Fifth Avenue. She ran the kitchen and he welcomed
@@ -54,7 +50,7 @@ export default function Chef() {
               grocery stores.
             </p>
             <Link href="/food" className="textlink">
-              Discover the food <span aria-hidden>→</span>
+              Discover the food
             </Link>
           </div>
           <div className="dish">

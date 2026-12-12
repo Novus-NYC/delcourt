@@ -5,9 +5,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#11110f",
-        cream: "#f6f1e7",
-        gold: "#e1bc78",
+        ink: "#15130f",
+        cream: "#faf6ed",
+        gold: "#e1c38d",
         brass: "#74501d",
         rule: "#cfc5b4",
         muted: "#514c43",

@@ -1,45 +1,69 @@
 import Link from "next/link";
-import Hero from "@/lib/components/hero";
+import Gallery from "@/lib/components/gallery";
 import KitchenPhoto from "@/lib/components/photo";
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <section className="shell spread section-pad">
-        <div data-reveal>
-          <p className="kicker">The chef</p>
-          <h2>
-            From Cameroon to Paris to <em>Park Slope.</em>
-          </h2>
-          <p className="prose-copy">
-            Mélanie Delcourt trained at Le Cordon Bleu in Paris. In Brooklyn,
-            she put chicken yassa and French classics on the same menu at Le
-            Succulent.
-          </p>
-          <Link href="/chef" className="textlink">
-            Meet Mélanie <span aria-hidden>→</span>
+      <section className="hero" aria-label="Le Succulent">
+        <div className="cover-photo">
+          <KitchenPhoto
+            name="sauce"
+            sizes="(max-aspect-ratio: 16/9) 178vh, 108vw"
+            priority
+          />
+        </div>
+        <div className="hero-copy" data-entrance>
+          <p className="place">Brooklyn, New York</p>
+          <h1>Le Succulent</h1>
+          <p className="signature">French &amp; West African cuisine</p>
+          <Link className="discover" href="/food">
+            Discover our food
           </Link>
         </div>
-        <div className="portrait-pair" data-reveal>
-          <div className="room">
-            <KitchenPhoto name="bistro" sizes="(max-width:767px) 63vw, 32vw" />
-          </div>
-          <div className="portrait">
-            <KitchenPhoto name="chef" sizes="(max-width:767px) 52vw, 25vw" />
-          </div>
+        <a
+          className="down"
+          href="#maison"
+          aria-label="Scroll to the chef’s story"
+        >
+          <span aria-hidden />
+        </a>
+      </section>
+      <section id="maison" className="maison shell section-pad">
+        <div className="maison-room" data-reveal>
+          <KitchenPhoto name="bistro" sizes="(max-width:767px) 45vw, 25vw" />
+        </div>
+        <div className="maison-copy" data-reveal>
+          <p className="kicker">Chef Mélanie Delcourt</p>
+          <h2>
+            A kitchen of <br />
+            two traditions
+          </h2>
+          <p className="prose-copy">
+            At her Park Slope bistro, Mélanie served Senegalese chicken yassa
+            alongside French classics. Now the Cameroon-born, Paris-trained chef
+            is bringing those flavors to a new line of refrigerated meals for
+            New York grocers.
+          </p>
+          <Link href="/chef" className="textlink">
+            Meet Mélanie
+          </Link>
+        </div>
+        <div className="maison-chef" data-reveal>
+          <KitchenPhoto name="chef" sizes="(max-width:767px) 45vw, 23vw" />
         </div>
       </section>
-      <section className="dark-band">
-        <div className="shell section-pad" data-reveal>
-          <p className="kicker">Wholesale</p>
-          <h2>For your refrigerated case</h2>
+      <Gallery />
+      <section className="retail section-pad">
+        <div className="shell" data-reveal>
+          <p className="kicker">For retailers</p>
+          <h2>Le Succulent in your store</h2>
           <p className="prose-copy">
-            Buying for a New York grocery store or specialty market? Ask Mélanie
-            about the first dishes and launch timing.
+            Ask Mélanie about the first selection of prepared dishes, her yassa
+            sauce and wholesale availability.
           </p>
-          <Link className="cta" href="/wholesale">
-            Wholesale inquiries <span aria-hidden>↗</span>
+          <Link className="textlink" href="/wholesale">
+            Wholesale inquiries
           </Link>
         </div>
       </section>

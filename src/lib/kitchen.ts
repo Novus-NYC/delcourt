@@ -31,6 +31,8 @@ export const kitchen = {
 } as const;
 
 export const photos = {
+  sauce:
+    "Golden sauce pouring from a spoon into a copper pan of onions and thyme",
   chebu:
     "Seared fish with herbs and vegetables in tomato broth at Le Succulent",
   yassa: "Chicken yassa over rice, onions and greens at the Park Slope bistro",

@@ -1,101 +1,93 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { kitchen } from "@/lib/kitchen";
-import logo from "@/app/icon.png";
+import KitchenPhoto from "./photo";
 
 export default function Navbar() {
   const path = usePathname();
+  const menu = useRef<HTMLDialogElement>(null);
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
-  const header = useRef<HTMLElement>(null);
+
   useEffect(() => {
-    if (!open) return;
-    const close = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        toggle.current?.focus();
-      }
-    };
-    const outside = (e: PointerEvent) => {
-      if (!header.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const desktop = matchMedia("(min-width: 768px)");
-    const resize = () => {
-      if (desktop.matches) setOpen(false);
-    };
-    document.addEventListener("keydown", close);
-    document.addEventListener("pointerdown", outside);
-    desktop.addEventListener("change", resize);
-    return () => {
-      document.removeEventListener("keydown", close);
-      document.removeEventListener("pointerdown", outside);
-      desktop.removeEventListener("change", resize);
-    };
-  }, [open]);
+    const update = () => setScrolled(window.scrollY > 32);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  useEffect(() => {
+    menu.current?.close();
+  }, [path]);
+
+  const close = () => menu.current?.close();
+  const wholesale = { href: "/wholesale", label: "Wholesale" };
+
   return (
     <header
-      className="mast"
-      ref={header}
-      onBlur={(e) => {
-        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
-          setOpen(false);
-      }}
+      className={`mast ${path === "/" ? "on-cover" : ""} ${scrolled ? "scrolled" : ""}`}
     >
-      <div className="shell flex min-h-[84px] items-center justify-between gap-4">
-        <Link
-          href="/"
-          className="brand flex items-center gap-3"
-          onClick={() => setOpen(false)}
-        >
-          <Image
-            src={logo}
-            width={46}
-            height={46}
-            alt=""
-            priority
-            className="rounded-full"
-          />
-          <span className="font-display">{kitchen.brand}</span>
-        </Link>
+      <div className="mast-inner">
         <button
-          ref={toggle}
           type="button"
-          className="menu-toggle md:hidden"
-          aria-expanded={open}
+          className="menu-toggle"
           aria-controls="main-navigation"
-          onClick={() => setOpen(!open)}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          onClick={() => {
+            menu.current?.showModal();
+            setOpen(true);
+          }}
         >
-          {open ? "Close" : "Menu"} <span aria-hidden>{open ? "×" : "☰"}</span>
+          <span className="menu-lines" aria-hidden /> Menu
         </button>
-        <nav
-          id="main-navigation"
-          aria-label="Main navigation"
-          className={`site-nav ${open ? "is-open" : ""}`}
+        <Link href="/" className="brand" aria-label="Le Succulent home">
+          <span aria-hidden>
+            L<i>S</i>
+          </span>
+        </Link>
+        <Link
+          href={wholesale.href}
+          className="nav-inquire"
+          aria-current={path === wholesale.href ? "page" : undefined}
         >
-          {kitchen.nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={path === item.href ? "page" : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Link
-            href="/wholesale"
-            className="nav-inquire"
-            onClick={() => setOpen(false)}
-            aria-current={path === "/wholesale" ? "page" : undefined}
-          >
-            Wholesale <span aria-hidden>↗</span>
-          </Link>
-        </nav>
+          Wholesale
+        </Link>
       </div>
+      <dialog
+        id="main-navigation"
+        ref={menu}
+        onClose={() => setOpen(false)}
+        aria-label="Site menu"
+      >
+        <div className="menu-panel">
+          <button className="menu-toggle" type="button" onClick={close}>
+            <span className="menu-lines close-lines" aria-hidden />
+            Close
+          </button>
+          <nav className="site-nav" aria-label="Main navigation">
+            {[...kitchen.nav, wholesale].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={path === item.href ? "page" : undefined}
+                onClick={close}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <a className="menu-email" href={"mailto:" + kitchen.email}>
+            {kitchen.email}
+          </a>
+        </div>
+        <div className="menu-image">
+          <KitchenPhoto name="bistro" sizes="50vw" />
+        </div>
+      </dialog>
     </header>
   );
 }

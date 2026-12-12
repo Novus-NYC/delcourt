@@ -13,11 +13,12 @@ export default async function Wholesale({
 }) {
   const { interest } = await searchParams;
   return (
-    <section className="shell spread section-pad items-start">
+    <section className="shell spread section-pad items-start wholesale">
       <header data-entrance>
         <p className="kicker">Wholesale inquiries</p>
         <h1>
-          Stock <em>Le Succulent.</em>
+          Stock
+          <br /> Le Succulent
         </h1>
         <p className="prose-copy">
           Mélanie is developing the first wholesale selection for grocery stores

@@ -13,11 +13,11 @@ export default function Motion() {
       if (preference.matches) return;
       const targets = entry ? el.children : el;
       const animation = animate(targets, {
-        opacity: [entry ? 0.7 : 0.5, 1],
-        y: [entry ? 9 : 15, 0],
-        delay: entry ? stagger(54) : 0,
+        opacity: [entry ? 0.65 : 0.45, 1],
+        y: [entry ? 14 : 22, 0],
+        delay: entry ? stagger(95) : 0,
         ease: "outCubic",
-        duration: entry ? 720 : 580,
+        duration: entry ? 950 : 820,
         onComplete: (instance) => {
           running.delete(instance);
         },
