@@ -1,10 +1,21 @@
-import type { Config } from "tailwindcss"
+import type { Config } from "tailwindcss";
 
-const config: Config = {
-  content: ["./src/**/*.{js,ts,jsx,tsx}"],
+export default {
+  content: ["./src/**/*.{ts,tsx}"],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        ink: "#11110f",
+        cream: "#f6f1e7",
+        gold: "#e1bc78",
+        brass: "#74501d",
+        rule: "#cfc5b4",
+        muted: "#514c43",
+      },
+      fontFamily: {
+        display: ["var(--display)", "Georgia", "serif"],
+        sans: ["var(--sans)", "Arial", "sans-serif"],
+      },
+    },
   },
-  plugins: [],
-}
-export default config
+} satisfies Config;

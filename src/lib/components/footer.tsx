@@ -1,21 +1,31 @@
-import Link from "next/link"
-
+import Link from "next/link";
+import { kitchen } from "@/lib/kitchen";
 export default function Footer() {
   return (
-    <footer className="border-t mt-16">
-      <div className="max-w-6xl mx-auto px-6 py-8 text-sm text-gray-500 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-1">
-          <div>© {new Date().getFullYear()} Business Name</div>
-          <Link
-            href="https://www.novusnyc.org/"
-            target="_blank"
-            rel="noreferrer"
-            className="text-[#F6B78D] hover:text-[#F6B78D] hover:underline"
-          >
-            Made by Novus
+    <footer className="bg-ink text-cream border-t border-white/15">
+      <div className="shell flex flex-wrap justify-between items-start gap-9 py-14">
+        <div>
+          <Link href="/" className="font-display text-4xl text-gold">
+            {kitchen.brand}
           </Link>
+          <p className="mt-3 text-sm text-cream/75">Brooklyn, New York</p>
+        </div>
+        <nav aria-label="Footer" className="flex flex-col text-sm">
+          {kitchen.nav.map((item) => (
+            <Link key={item.href} href={item.href}>
+              {item.label}
+            </Link>
+          ))}
+          <Link href="/wholesale">Wholesale</Link>
+        </nav>
+        <div className="flex flex-col text-sm">
+          <a href={"mailto:" + kitchen.email}>{kitchen.email}</a>
+          <a href="https://novusnyc.org">Made by Novus</a>
+          <p className="text-cream/70 mt-4">
+            © {new Date().getFullYear()} Le Comptoir, Inc.
+          </p>
         </div>
       </div>
     </footer>
-  )
+  );
 }

@@ -1,62 +1,15 @@
-# Purpose
-This repository is the base template that should be used for all future businesses, including basic files such as navbar, footer, and other configs.
+# Le Succulent
 
-# Business Name
+Brooklyn chef Mélanie Delcourt’s French and West African prepared food line for retailers. Built with the Next.js App Router, strict TypeScript, Tailwind CSS and Anime.js.
 
-Replace this README with business-specific details.
+## Run locally
 
----
+Install with `npm ci`, then run `npm run dev`. Use `npm run typecheck` for TypeScript checks. Run `npm run build` followed by `npm start` for the production site.
 
-## 🚀 Overview
+Set `SITE_URL` to the full public origin at build time for social sharing. On Vercel it defaults to the project production URL.
 
-Short description of the business and what this website is for.
+## Content
 
-Example:
-"This website serves as the official online presence for [Business Name], showcasing services, contact information, and brand identity."
+The homepage gallery uses archival photographs from the Le Succulent bistro. The LS monogram is provisional. Update the brand assets, product photography and product details when the final materials are available.
 
----
-
-## 🛠 Tech Stack
-
-- Next.js (App Router)
-- TypeScript
-- Tailwind CSS
-- Hosted on Vercel
-
----
-
-## 📂 Project Structure
-
-- `src/app` → App Router (homepage, layout, globals)
-- `src/app/pages` → Site pages (About, Contact, etc.)
-- `src/lib/components` → Shared UI components (Navbar/Footer)
-- `public` → Static assets
-
----
-
-## 🧑‍💻 Development
-
-Install dependencies:
-
-```bash
-npm install
-npm install --save-dev @types/react
-```
-
-Run locally:
-
-```bash
-npm run dev
-```
-
----
-
-## ✏️ Customization Checklist
-
-- [ ] Replace Business Name in navbar + footer
-- [ ] Update metadata in `src/app/layout.tsx`
-- [ ] Replace homepage content (`src/app/page.tsx`)
-- [ ] Update About + Contact pages (`src/app/pages/*`)
-- [ ] Replace favicon + assets in `public/`
-- [ ] Update SEO metadata
-- [ ] (Optional) Update Novus credit link text / URL in the footer
+The food page introduces products in development. The chef page links to press coverage. The wholesale form prepares a message locally for the buyer to send through their email app. The public business contact, press links and image descriptions are in `src/lib/kitchen.ts`.
